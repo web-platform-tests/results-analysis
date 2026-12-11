@@ -65,6 +65,19 @@ update_feature_level_interop_csv() {
 update_feature_level_interop_csv out/data/stable-browser-feature-interop-exclusions.csv
 update_feature_level_interop_csv out/data/experimental-browser-feature-interop-exclusions.csv
 
+# Writes the Two-Track Feature Interop CSVs ({channel}-interop-track.csv,
+# {channel}-all-features-pass.csv, {channel}-all-features-bsf.csv).
+update_two_track_feature_interop_csv() {
+  local EXPERIMENTAL_FLAG="${1:-}"
+  node two-track-feature-interop.js \
+    ${EXPERIMENTAL_FLAG} \
+    --from=2018-06-01 --to=${TO_DATE} \
+    --output-dir=out/data
+}
+
+update_two_track_feature_interop_csv
+update_two_track_feature_interop_csv --experimental
+
 update_interop_year() {
   local YEAR="${1}"
   local PRODUCTS="${2}"
